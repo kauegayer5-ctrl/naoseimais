@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Botão circular externo --->
+  <circle cx="50" cy="50" r="45" fill="#00a650" stroke="#2d3277" stroke-width="3"/>
+  <circle cx="50" cy="50" r="40" fill="#ffe600" stroke="#3483fa" stroke-width="2"/>
+  
+  <!-- Efeito de sombra interna --->
+  <circle cx="50" cy="50" r="35" fill="#ffe600"/>
+  
+  <!-- Ícone de play --->
+  <polygon points="40,25 40,75 70,50" fill="#2d3277"/>
+  
+  <!-- Texto --->
+  <text x="50" y="85" font-size="8" font-weight="bold" text-anchor="middle" fill="#2d3277">GIRAR</text>
+</svg>

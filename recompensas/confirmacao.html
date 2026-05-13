@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+  <title>Revise e confirme - Mercado Livre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- UTMify: captura e propaga UTMs por toda a navegação -->
+  <script
+    src="https://cdn.utmify.com.br/scripts/utms/latest.js"
+    data-utmify-prevent-xcod-sck
+    data-utmify-prevent-subids
+    async
+    defer
+  ></script>
+  <!-- UTMify Pixel: rastreia eventos (PageView, Purchase etc.) -->
+  <script>
+  window.pixelId = "69fac717f66734308e14a107";
+  var a = document.createElement("script");
+  a.setAttribute("async", "");
+  a.setAttribute("defer", "");
+  a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+  document.head.appendChild(a);
+  </script>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #ededed;
+      color: #333;
+      min-height: 100vh;
+      padding-bottom: 72px;
+    }
+
+    /* ── HEADER ── */
+    .ml-header {
+      background: #ffe600;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ml-header img { height: 38px; width: auto; }
+    .secure-badge { display: flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; color: #333; }
+
+    /* ── STEPS ── */
+    .steps {
+      background: #fff;
+      padding: 14px 20px 12px;
+      display: flex;
+      align-items: flex-start;
+      border-bottom: 1px solid #e8e8e8;
+    }
+    .step { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 1; }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700;
+      background: #e0e0e0; color: #aaa;
+    }
+    .step.done .step-num   { background: #00a650; color: #fff; }
+    .step.active .step-num { background: #3483fa; color: #fff; }
+    .step-label { font-size: 11px; color: #aaa; font-weight: 500; white-space: nowrap; }
+    .step.done .step-label   { color: #00a650; font-weight: 600; }
+    .step.active .step-label { color: #3483fa; font-weight: 700; }
+    .step-connector { flex: 1; height: 2px; background: #ddd; margin-top: 15px; }
+    .step-connector.done { background: #00a650; }
+
+    /* ── BACK LINK ── */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      color: #3483fa; font-size: 14px; font-weight: 500;
+      background: none; border: none; cursor: pointer;
+      padding: 12px 16px 0;
+    }
+
+    /* ── CONTAINER ── */
+    .container { max-width: 480px; margin: 0 auto; padding: 12px 16px 40px; }
+
+    .page-title { font-size: 20px; font-weight: 700; color: #222; margin-bottom: 14px; }
+
+    /* ── SUMMARY CARD ── */
+    .summary-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .s-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .s-row:last-of-type { border-bottom: none; }
+    .s-label { color: #555; font-weight: 400; }
+    .s-val   { color: #222; font-weight: 500; }
+    .s-val.gratis { color: #00a650; font-weight: 600; }
+
+    .divider { height: 1px; background: #e0e0e0; margin: 4px 0; }
+
+    .pagara-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 10px 0 4px;
+    }
+    .pagara-label { font-size: 15px; font-weight: 700; color: #222; align-self: center; }
+    .pagara-right { text-align: right; }
+    .pagara-total { font-size: 22px; font-weight: 800; color: #222; display: block; line-height: 1.1; }
+    .pagara-pix   { font-size: 12px; color: #999; font-weight: 400; }
+
+    .economia-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(0,166,80,0.08);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #00a650;
+    }
+
+    /* ── SECURITY AREA ── */
+    .security-area {
+      text-align: center;
+      padding: 12px 12px;
+      margin-bottom: 4px;
+    }
+    .security-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 4px;
+    }
+    .security-sub {
+      font-size: 11px;
+      color: #999;
+      line-height: 1.5;
+    }
+
+    /* ── CONFIRMAR BTN ── */
+    .confirmar-btn {
+      display: block;
+      width: 100%;
+      padding: 17px;
+      background: #00a650;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      margin-bottom: 24px;
+      letter-spacing: 0.3px;
+    }
+    .confirmar-btn:active { opacity: 0.9; }
+
+    /* ── SECTION TITLES ── */
+    .sec-title { font-size: 15px; font-weight: 700; color: #3483fa; margin-bottom: 10px; }
+
+    /* ── CARDS ── */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    /* BILLING */
+    .billing-row { display: flex; align-items: flex-start; gap: 12px; }
+    .billing-icon { flex-shrink: 0; margin-top: 2px; }
+    .billing-name { font-size: 14px; font-weight: 700; color: #222; text-transform: uppercase; }
+    .billing-cpf  { font-size: 12px; color: #888; margin-top: 3px; }
+
+    /* ADDRESS */
+    .addr-row { display: flex; align-items: flex-start; gap: 12px; }
+    .addr-main { font-size: 14px; font-weight: 600; color: #222; }
+    .addr-sub  { font-size: 12px; color: #888; margin-top: 3px; }
+
+    /* PRODUCT DELIVERY */
+    .deliv-row { display: flex; gap: 12px; align-items: flex-start; }
+    .deliv-img {
+      width: 46px; height: 46px;
+      background: #f5f5f5;
+      border-radius: 6px;
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .deliv-img img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+    .deliv-tempo { font-size: 12px; font-weight: 600; color: #3483fa; margin-bottom: 3px; }
+    .deliv-name  { font-size: 12px; color: #333; line-height: 1.35; margin-bottom: 3px; }
+    .deliv-qty   { font-size: 11px; color: #888; }
+
+    /* ── FOOTER ── */
+    .page-footer { text-align: center; font-size: 12px; color: #999; padding: 16px 0; }
+
+    /* ── BOTTOM TIMER ── */
+    .timer-bar {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #1c1c1e;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      z-index: 90;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="ml-header">
+    <img src="../media/logo.webp" alt="Mercado Livre">
+    <div class="secure-badge">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="#333">
+        <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+      </svg>
+      Compra segura
+    </div>
+  </header>
+
+  <!-- STEPS -->
+  <div class="steps">
+    <div class="step done">
+      <div class="step-num">✓</div>
+      <div class="step-label">Carrinho</div>
+    </div>
+    <div class="step-connector done"></div>
+    <div class="step done">
+      <div class="step-num">✓</div>
+      <div class="step-label">Dados</div>
+    </div>
+    <div class="step-connector done"></div>
+    <div class="step done">
+      <div class="step-num">✓</div>
+      <div class="step-label">Entrega</div>
+    </div>
+    <div class="step-connector done"></div>
+    <div class="step active">
+      <div class="step-num">4</div>
+      <div class="step-label">Pagamento</div>
+    </div>
+  </div>
+
+  <!-- BACK LINK -->
+  <button class="back-link" onclick="history.back()">← Voltar</button>
+
+  <div class="container">
+    <div class="page-title">Revise e confirme</div>
+
+    <!-- SUMMARY -->
+    <div class="summary-card">
+      <div class="s-row">
+        <span class="s-label">Produto</span>
+        <span class="s-val" id="s-produto"></span>
+      </div>
+      <div class="s-row">
+        <span class="s-label">Frete</span>
+        <span class="s-val" id="s-frete"></span>
+      </div>
+      <div class="s-row">
+        <span class="s-label">Subtotal</span>
+        <span class="s-val" id="s-subtotal"></span>
+      </div>
+      <div class="divider"></div>
+      <div class="pagara-row">
+        <span class="pagara-label">Você pagará</span>
+        <div class="pagara-right">
+          <span class="pagara-total" id="s-total"></span>
+          <span class="pagara-pix">Pix</span>
+        </div>
+      </div>
+      <div class="economia-box">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="#00a650"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        <span id="s-economia"></span>
+      </div>
+    </div>
+
+    <!-- SECURITY -->
+    <div class="security-area">
+      <div class="security-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#00a650"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        Compra 100% segura
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#00a650"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+      </div>
+      <div class="security-sub">
+        Seus dados estão protegidos com criptografia de ponta.<br>
+        Garantia de satisfação · Devolução grátis em até 30 dias.
+      </div>
+    </div>
+
+    <button class="confirmar-btn" id="confirmar-btn">Confirmar a compra</button>
+
+    <!-- FATURAMENTO -->
+    <div class="sec-title">Faturamento</div>
+    <div class="card">
+      <div class="billing-row">
+        <div class="billing-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#888">
+            <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 7V3.5L18.5 9H13z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="billing-name" id="b-nome"></div>
+          <div class="billing-cpf" id="b-cpf"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETALHE DA ENTREGA -->
+    <div class="sec-title" style="margin-top:14px">Detalhe da entrega</div>
+
+    <div class="card">
+      <div class="addr-row">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#3483fa" style="flex-shrink:0;margin-top:2px">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        <div>
+          <div class="addr-main" id="d-endereco"></div>
+          <div class="addr-sub">Entrega no endereço</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="deliv-row">
+        <div class="deliv-img">
+          <img id="d-img" src="" alt="Produto" onerror="this.style.display='flex'">
+        </div>
+        <div>
+          <div class="deliv-tempo" id="d-tempo"></div>
+          <div class="deliv-name" id="d-name"></div>
+          <div class="deliv-qty">Quantidade: 1</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">Mercado Livre © 2026 · Pagamento seguro</div>
+  </div>
+
+  <div class="timer-bar">
+    <span>⏰</span>
+    <span>Oferta expira em <span id="timer-display">00 : 13 : 33</span></span>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    function parseBRL(str) {
+      if (!str) return 0;
+      return parseFloat(str.replace(/R\$\s?/g, '').replace(/\./g, '').replace(',', '.')) || 0;
+    }
+    function formatBRL(num) {
+      var parts = num.toFixed(2).split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return 'R$ ' + parts.join(',');
+    }
+    function formatBRLSup(num) {
+      var parts = num.toFixed(2).split('.');
+      var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return 'R$ ' + intPart + ',<sup style="font-size:0.6em;vertical-align:super;line-height:0">' + parts[1] + '</sup>';
+    }
+
+    var FRETE_MAP = {
+      'Frete Grátis':   { custo: 0,     label: 'Grátis',    tempo: 'Chega em até 21 dias úteis' },
+      'Mercado Envios': { custo: 32.66, label: 'R$ 32,66',  tempo: 'Chega em até 3 dias úteis' },
+      'Envio Full':     { custo: 59.22, label: 'R$ 59,22',  tempo: 'Chegará entre hoje e amanhã' }
+    };
+
+    var params   = new URLSearchParams(window.location.search);
+    var produto  = params.get('product') || 'Produto';
+    var priceStr = params.get('price')   || 'R$ 0,00';
+    var origStr  = params.get('orig')    || '';
+    var imgSrc   = params.get('img')     || '';
+    var freteKey = params.get('frete')   || 'Frete Grátis';
+    var nome     = params.get('nome')    || '';
+    var cpf      = params.get('cpf')     || '';
+    var numero   = params.get('numero')  || '';
+    var comp     = params.get('comp')    || '';
+
+    try { produto = decodeURIComponent(produto); } catch(e){}
+    try { nome    = decodeURIComponent(nome);    } catch(e){}
+
+    var freteInfo = FRETE_MAP[freteKey] || FRETE_MAP['Frete Grátis'];
+    var prodPreco = parseBRL(priceStr);
+    var origPreco = parseBRL(origStr);
+    var total     = prodPreco + freteInfo.custo;
+    var economia  = origPreco > 0 ? origPreco - prodPreco : 0;
+
+    document.getElementById('s-produto').textContent  = formatBRL(prodPreco);
+    var freteEl = document.getElementById('s-frete');
+    freteEl.textContent = freteInfo.custo === 0 ? 'Grátis' : formatBRL(freteInfo.custo);
+    if (freteInfo.custo === 0) freteEl.classList.add('gratis');
+    document.getElementById('s-subtotal').textContent = formatBRL(total);
+    document.getElementById('s-total').innerHTML      = formatBRLSup(total);
+    if (economia > 0) {
+      document.getElementById('s-economia').textContent = 'Você está economizando ' + formatBRL(economia);
+    } else {
+      document.querySelector('.economia-box').style.display = 'none';
+    }
+
+    document.getElementById('b-nome').textContent = nome.toUpperCase();
+    document.getElementById('b-cpf').textContent  = 'CPF ' + cpf;
+
+    var endereco = numero + (comp ? ' ' + comp : '');
+    document.getElementById('d-endereco').textContent = endereco || 'Endereço informado';
+
+    document.getElementById('d-tempo').textContent = freteInfo.tempo;
+    document.getElementById('d-name').textContent  = produto;
+
+    var img = document.getElementById('d-img');
+    img.src = imgSrc || ('https://via.placeholder.com/46x46?text=' + encodeURIComponent(produto.split(' ').slice(0,2).join('+')));
+
+    document.getElementById('confirmar-btn').addEventListener('click', function () {
+      params.set('total', total.toFixed(2));
+      window.location.href = 'pagamento.html?' + params.toString();
+    });
+
+    var totalSeconds = 813;
+    function tick() {
+      var h = Math.floor(totalSeconds / 3600);
+      var m = Math.floor((totalSeconds % 3600) / 60);
+      var s = totalSeconds % 60;
+      document.getElementById('timer-display').textContent =
+        String(h).padStart(2,'0') + ' : ' + String(m).padStart(2,'0') + ' : ' + String(s).padStart(2,'0');
+      if (totalSeconds > 0) { totalSeconds--; setTimeout(tick, 1000); }
+    }
+    tick();
+  })();
+  </script>
+</body>
+</html>

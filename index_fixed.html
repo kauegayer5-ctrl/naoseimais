@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roleta - Fix</title>
+<link rel="icon" href="images/HP8WO0LgL076.png">
+<style>
+:root{--ml-yellow:#ffe600;--ml-dark:#2d3277;--white:#fff;--text:#333}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,Roboto,Arial;background:var(--ml-yellow);color:var(--text);min-height:100vh}
+.ml-header{background:var(--ml-yellow);padding:12px;text-align:center}
+.main-content{max-width:480px;margin:0 auto;padding:16px;text-align:center;background:transparent}
+.wheel-container{position:relative;width:90vw;max-width:360px;margin:0 auto 20px}
+.wheel-container::before{content:'';display:block;padding-top:100%}
+.wheel-frame{position:absolute;inset:0}
+.wheel-img{width:100%;height:100%;object-fit:contain;transform:rotate(-80deg)}
+.wheel-img.spinning{animation:wheelIdle 1.5s ease-in-out infinite}
+.wheel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:30%;height:30%;cursor:pointer;z-index:5}
+@keyframes wheelIdle{0%,100%{transform:rotate(-83deg)}50%{transform:rotate(-77deg)}}
+.spin-btn{display:block;width:85%;max-width:340px;margin:0 auto;padding:16px;background:var(--ml-dark);color:var(--white);border-radius:10px;font-weight:800}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:100}
+.popup{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--white);padding:20px;border-radius:12px;z-index:101}
+</style>
+</head>
+<body>
+<header class="ml-header"><img src="media/logo.webp" alt="Logo" style="height:36px"></header>
+<main class="main-content">
+<h1>Gire a <b>Roleta</b> para ganhar o seu<br><b>Mega Desconto!</b></h1>
+<div class="wheel-container">
+  <div class="wheel-frame">
+    <img id="wheel-img" class="wheel-img spinning" src="media/roleta.webp" alt="roleta">
+    <div id="wheel-center" class="wheel-center" aria-label="girar"></div>
+  </div>
+</div>
+<button id="spin-btn" class="spin-btn">GIRE PARA GANHAR</button>
+<div id="overlay" class="overlay"></div>
+<div id="popup-win" class="popup"><h2>VOCÊ GANHOU!</h2><p>Seu desconto de 95% foi ativado!</p><button id="claim-btn">ESCOLHER MEU PRODUTO →</button></div>
+</main>
+<script>
+(function(){
+  var spinBtn=document.getElementById('spin-btn');
+  var wheelImg=document.getElementById('wheel-img');
+  var wheelCenter=document.getElementById('wheel-center');
+  var overlay=document.getElementById('overlay');
+  var popup=document.getElementById('popup-win');
+  var claimBtn=document.getElementById('claim-btn');
+  var isSpinning=false; var START_DEG=-80; var FINAL_DEG=2486; var SPIN_DURATION=8800;
+  function frictionEase(t){var quintic=1-Math.pow(1-t,5);var log=Math.log(1+t*9)/Math.log(10);return quintic*0.82+log*0.18}
+  function doSpin(){if(isSpinning)return;isSpinning=true;spinBtn.disabled=true;spinBtn.textContent='Girando...';wheelImg.classList.remove('spinning');
+    var totalTravel=FINAL_DEG-START_DEG;var startTime=null;function frame(ts){if(!startTime)startTime=ts;var elapsed=ts-startTime;var progress=Math.min(elapsed/SPIN_DURATION,1);var eased=frictionEase(progress);var current=START_DEG+totalTravel*eased;wheelImg.style.transform='rotate('+current+'deg)';if(progress<1){requestAnimationFrame(frame)}else{wheelImg.style.transform='rotate('+FINAL_DEG+'deg)';onSpinComplete()}}requestAnimationFrame(frame)}
+  function onSpinComplete(){isSpinning=false;setTimeout(function(){overlay.style.display='block';popup.style.display='block';spinBtn.style.display='none'},500)}
+  spinBtn.addEventListener('click',doSpin);wheelCenter.addEventListener('click',doSpin);wheelImg.addEventListener('click',doSpin);
+  claimBtn.addEventListener('click',function(){window.location.href='recompensas/index.html'});
+})();
+</script>
+</body>
+</html>

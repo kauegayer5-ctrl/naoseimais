@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+  <title>Pedido confirmado - Mercado Livre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- UTMify: captura e propaga UTMs por toda a navegação -->
+  <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids
+    async defer></script>
+  <!-- UTMify Pixel: rastreia eventos (PageView, Purchase etc.) -->
+  <script>
+    window.pixelId = "69fac717f66734308e14a107";
+    var a = document.createElement("script");
+    a.setAttribute("async", "");
+    a.setAttribute("defer", "");
+    a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+    document.head.appendChild(a);
+  </script>
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* ── HEADER ── */
+    .ml-header {
+      background: #ffe600;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ml-header img {
+      height: 38px;
+      width: auto;
+    }
+
+    .secure-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    /* ── SUCCESS HERO ── */
+    .success-hero {
+      background: #fff;
+      border-radius: 16px;
+      padding: 32px 20px 28px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .check-circle {
+      width: 72px;
+      height: 72px;
+      background: #00a650;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .success-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .success-sub {
+      font-size: 14px;
+      color: #777;
+      line-height: 1.6;
+    }
+
+    .success-sub strong {
+      color: #00a650;
+      font-weight: 700;
+    }
+
+    /* ── ORDER CARD ── */
+    .order-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+    }
+
+    /* ── PRODUCT ROW ── */
+    .prod-row {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f0f0f0;
+      margin-bottom: 16px;
+    }
+
+    .prod-img {
+      width: 64px;
+      height: 64px;
+      background: #f5f5f5;
+      border-radius: 10px;
+      flex-shrink: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .prod-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .prod-info {
+      flex: 1;
+    }
+
+    .prod-name {
+      font-size: 14px;
+      color: #333;
+      font-weight: 500;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .prod-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(0, 166, 80, 0.1);
+      color: #00a650;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 20px;
+    }
+
+    /* ── SUMMARY ROWS ── */
+    .s-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 0;
+      font-size: 14px;
+      border-bottom: 1px solid #f7f7f7;
+    }
+
+    .s-row:last-child {
+      border-bottom: none;
+    }
+
+    .s-label {
+      color: #666;
+    }
+
+    .s-val {
+      color: #222;
+      font-weight: 500;
+    }
+
+    .s-val.green {
+      color: #00a650;
+      font-weight: 600;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0 4px;
+      border-top: 2px solid #f0f0f0;
+      margin-top: 8px;
+    }
+
+    .total-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: #222;
+    }
+
+    .total-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #222;
+    }
+
+    /* ── PAYMENT INFO ── */
+    .payment-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f0faf5;
+      border: 1px solid #b2dfcc;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #00a650;
+      font-weight: 600;
+    }
+
+    /* ── CUSTOMER CARD ── */
+    .customer-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px 0;
+      border-bottom: 1px solid #f7f7f7;
+    }
+
+    .customer-row:last-child {
+      border-bottom: none;
+    }
+
+    .c-label {
+      font-size: 11px;
+      color: #aaa;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .c-val {
+      font-size: 14px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    /* ── PRAZOS ── */
+    .prazo-card {
+      background: #fff8e1;
+      border-left: 4px solid #ffb300;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .prazo-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .prazo-sub {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* ── ID PEDIDO ── */
+    .id-box {
+      text-align: center;
+      padding: 10px;
+      font-size: 12px;
+      color: #bbb;
+    }
+
+    .id-box span {
+      font-family: monospace;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="ml-header">
+    <img src="../media/logo.webp" alt="Mercado Livre" onerror="this.style.display='none'">
+    <div class="secure-badge">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="#333">
+        <path
+          d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+      </svg>
+      Compra segura
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- SUCCESS HERO -->
+    <div class="success-hero">
+      <div class="check-circle">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="white">
+          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+        </svg>
+      </div>
+      <div class="success-title">Pagamento confirmado! 🎉</div>
+      <div class="success-sub">
+        Seu pagamento via <strong>PIX foi aprovado</strong>.<br>
+        Você receberá uma confirmação em breve.
+      </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="order-card">
+      <div class="card-title">Resumo do pedido</div>
+
+      <div class="prod-row">
+        <div class="prod-img">
+          <img id="p-img" src="" alt="Produto" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+        </div>
+        <div class="prod-info">
+          <div class="prod-name" id="p-name"></div>
+          <div class="prod-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#00a650">
+              <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
+            </svg>
+            Pagamento confirmado
+          </div>
+        </div>
+      </div>
+
+      <div class="s-row">
+        <span class="s-label">Subtotal</span>
+        <span class="s-val" id="s-subtotal"></span>
+      </div>
+      <div class="s-row" id="frete-row">
+        <span class="s-label">Frete</span>
+        <span class="s-val" id="s-frete"></span>
+      </div>
+      <div class="s-row" id="desconto-row" style="display:none">
+        <span class="s-label">Desconto</span>
+        <span class="s-val green" id="s-desconto"></span>
+      </div>
+
+      <div class="total-row">
+        <span class="total-label">Total pago</span>
+        <span class="total-val" id="s-total"></span>
+      </div>
+
+      <div class="payment-badge">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#00a650">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z" />
+        </svg>
+        Pago via PIX · processado com segurança
+      </div>
+    </div>
+
+    <!-- CUSTOMER DATA -->
+    <div class="order-card" id="customer-card">
+      <div class="card-title">Dados do comprador</div>
+      <div class="customer-row" id="row-nome" style="display:none">
+        <div class="c-label">Nome</div>
+        <div class="c-val" id="c-nome"></div>
+      </div>
+      <div class="customer-row" id="row-cpf" style="display:none">
+        <div class="c-label">CPF</div>
+        <div class="c-val" id="c-cpf"></div>
+      </div>
+      <div class="customer-row" id="row-email" style="display:none">
+        <div class="c-label">E-mail</div>
+        <div class="c-val" id="c-email"></div>
+      </div>
+      <div class="customer-row" id="row-celular" style="display:none">
+        <div class="c-label">Celular</div>
+        <div class="c-val" id="c-celular"></div>
+      </div>
+    </div>
+
+    <!-- PRAZO -->
+    <div class="prazo-card">
+      <div class="prazo-title">⏱ O que acontece agora?</div>
+      <div class="prazo-sub">
+        Seu pedido está sendo processado. Em breve você receberá mais informações sobre a entrega. Guarde este
+        comprovante.
+      </div>
+    </div>
+
+    <!-- ID PEDIDO -->
+    <div class="id-box" id="id-box"></div>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function parseBRL(str) {
+        if (!str) return 0;
+        return parseFloat(str.replace(/R\$\s?/g, '').replace(/\./g, '').replace(',', '.')) || 0;
+      }
+      function formatBRL(num) {
+        var parts = num.toFixed(2).split('.');
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return 'R$ ' + parts.join(',');
+      }
+      function maskCpf(cpf) {
+        var c = String(cpf).replace(/\D/g, '');
+        if (c.length === 11) return c.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+        return cpf;
+      }
+      function maskPhone(p) {
+        var n = String(p).replace(/\D/g, '');
+        if (n.length === 11) return '(' + n.slice(0, 2) + ') ' + n.slice(2, 7) + '-' + n.slice(7);
+        if (n.length === 10) return '(' + n.slice(0, 2) + ') ' + n.slice(2, 6) + '-' + n.slice(6);
+        return p;
+      }
+
+      var FRETE_MAP = {
+        'Frete Grátis': 0,
+        'Mercado Envios': 32.66,
+        'Envio Full': 59.22
+      };
+
+      var params = new URLSearchParams(window.location.search);
+      var produto = params.get('product') || 'Produto';
+      var priceStr = params.get('price') || 'R$ 0,00';
+      var origStr = params.get('orig') || '';
+      var imgSrc = params.get('img') || '';
+      var freteKey = params.get('frete') || 'Frete Grátis';
+      var totalParam = parseFloat(params.get('total')) || 0;
+      var nome = params.get('nome') || '';
+      var email = params.get('email') || '';
+      var cpf = params.get('cpf') || '';
+      var celular = params.get('celular') || '';
+      var txId = params.get('txid') || '';
+
+      try { produto = decodeURIComponent(produto); } catch (e) { }
+
+      var prodPreco = parseBRL(priceStr);
+      var origPreco = parseBRL(origStr);
+      var freteCusto = FRETE_MAP[freteKey] !== undefined ? FRETE_MAP[freteKey] : 0;
+      var total = totalParam > 0 ? totalParam : (prodPreco + freteCusto);
+      var economia = origPreco > 0 ? origPreco - total : 0;
+
+      // Produto
+      document.getElementById('p-name').textContent = produto;
+      var prodImg = document.getElementById('p-img');
+      prodImg.src = imgSrc || ('https://via.placeholder.com/64x64?text=' + encodeURIComponent(produto.split(' ').slice(0, 2).join('+')));
+
+      // Valores
+      document.getElementById('s-subtotal').textContent = formatBRL(prodPreco > 0 ? prodPreco : total);
+      var freteEl = document.getElementById('s-frete');
+      if (freteCusto === 0) {
+        freteEl.textContent = 'Grátis';
+        freteEl.style.color = '#00a650';
+        freteEl.style.fontWeight = '600';
+      } else {
+        freteEl.textContent = formatBRL(freteCusto);
+      }
+      if (economia > 0) {
+        document.getElementById('desconto-row').style.display = 'flex';
+        document.getElementById('s-desconto').textContent = '- ' + formatBRL(economia);
+      }
+      document.getElementById('s-total').textContent = formatBRL(total);
+
+      // Dados do comprador
+      if (nome) {
+        document.getElementById('row-nome').style.display = 'flex';
+        document.getElementById('c-nome').textContent = nome;
+      }
+      if (cpf) {
+        document.getElementById('row-cpf').style.display = 'flex';
+        document.getElementById('c-cpf').textContent = maskCpf(cpf);
+      }
+      if (email && email !== 'noreply@checkout.com') {
+        document.getElementById('row-email').style.display = 'flex';
+        document.getElementById('c-email').textContent = email;
+      }
+      if (celular) {
+        document.getElementById('row-celular').style.display = 'flex';
+        document.getElementById('c-celular').textContent = maskPhone(celular);
+      }
+
+      // ID da transação
+      if (txId) {
+        document.getElementById('id-box').innerHTML =
+          'ID da transação: <span>' + txId + '</span>';
+      }
+
+      // ── UTMify: Purchase (conversão final) ──
+      // Aguarda o pixel carregar antes de disparar
+      (function fireConversion() {
+        function doTrack() {
+          try {
+            if (window.PixelManager) {
+              window.PixelManager.track('Purchase', {
+                value: total,
+                currency: 'BRL',
+                orderId: txId || '',
+                paymentMethod: 'PIX',
+                content_name: produto
+              });
+            }
+          } catch (e) { }
+        }
+        // Tenta imediatamente e, se o pixel ainda não carregou, tenta de novo em 1s e 3s
+        doTrack();
+        setTimeout(doTrack, 1000);
+        setTimeout(doTrack, 3000);
+      })();
+
+    })();
+  </script>
+</body>
+
+</html>

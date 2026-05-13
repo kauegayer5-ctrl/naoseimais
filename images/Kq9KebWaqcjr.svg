@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#ffe600"/>
+  <text x="100" y="120" font-size="24" font-weight="bold" text-anchor="middle" fill="#2d3277">
+    Mercado
+  </text>
+  <text x="100" y="150" font-size="24" font-weight="bold" text-anchor="middle" fill="#3483fa">
+    Livre
+  </text>
+</svg>

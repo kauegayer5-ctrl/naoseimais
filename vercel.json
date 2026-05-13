@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "routes": [
+    {
+      "src": "/api/create-pix",
+      "dest": "/api/create-pix.js"
+    },
+    {
+      "src": "/api/pix-status",
+      "dest": "/api/pix-status.js"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/$1"
+    }
+  ]
+}

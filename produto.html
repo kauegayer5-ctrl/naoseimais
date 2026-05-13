@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="icon" href="images/HP8WO0LgL076.png">
+    <title>Produto - Mercado Livre</title>
+    <style>
+        :root {
+            --ml-yellow: #ffe600;
+            --ml-blue: #3483fa;
+            --ml-green: #00a650;
+            --ml-green-dark: #008f45;
+            --white: #ffffff;
+            --text: #333333;
+            --text-muted: #666666;
+            --light-gray: #f5f5f5;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            --radius: 10px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--light-gray);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ═══ HEADER ═══ */
+        .header {
+            background: var(--white);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .btn-back {
+            background: none;
+            border: none;
+            color: var(--ml-blue);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .logo-header {
+            height: 32px;
+            width: auto;
+        }
+
+        .btn-cart {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* ═══ MAIN CONTENT ═══ */
+        .main-content {
+            max-width: 100%;
+            margin: 0 auto;
+            background: var(--white);
+        }
+
+        /* ═══ PRODUCT IMAGE SECTION ═══ */
+        .image-section {
+            padding: 16px;
+            background: var(--white);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #ff7a00;
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .product-image {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            object-fit: contain;
+            background: #f9f9f9;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            overflow-x: auto;
+        }
+
+        .thumbnail {
+            width: 60px;
+            height: 60px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            flex-shrink: 0;
+            background: #f9f9f9;
+        }
+
+        .thumbnail.active {
+            border-color: var(--ml-blue);
+        }
+
+        /* ═══ PRODUCT INFO ═══ */
+        .product-info {
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .product-status {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .product-status span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .product-status .star {
+            color: #ffc107;
+            font-size: 16px;
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .sellers-count {
+            padding: 12px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #e53935;
+        }
+
+        .sellers-dot {
+            width: 8px;
+            height: 8px;
+            background: #e53935;
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        /* ═══ PRICE SECTION ═══ */
+        .price-section {
+            background: var(--ml-yellow);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border: 2px solid #e6cf00;
+        }
+
+        .flash-offer {
+            color: #ff7a00;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 4px;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .countdown-item {
+            background: #ffd966;
+            padding: 4px 8px;
+            border-radius: 4px;
+            color: #333;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .current-price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .discount-badge {
+            display: inline-block;
+            background: var(--ml-green);
+            color: var(--white);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        .savings {
+            color: var(--ml-green);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* ═══ PAYMENT & DELIVERY ═══ */
+        .info-section {
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .info-icon {
+            font-size: 20px;
+            color: var(--ml-green);
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .info-detail {
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .pix-btn {
+            width: 100%;
+            padding: 12px 16px;
+            background: #e8f5e9;
+            border: 1px solid var(--ml-green);
+            border-radius: 8px;
+            color: var(--ml-green);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* ═══ STOCK & WARRANTY ═══ */
+        .stock-section {
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stock-label {
+            color: #e53935;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .stock-bar {
+            height: 6px;
+            background: #f0f0f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .stock-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e53935, #ff7a00);
+            width: 30%;
+        }
+
+        .warranty-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--ml-green);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 12px;
+        }
+
+        .warranty-btn:active {
+            transform: scale(0.98);
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 16px;
+            background: #f0f0f0;
+            color: var(--ml-blue);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* ═══ SELLER INFO ═══ */
+        .seller-section {
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .seller-badge {
+            width: 50px;
+            height: 50px;
+            background: var(--ml-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .seller-info {
+            flex: 1;
+            text-align: left;
+        }
+
+        .seller-label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .seller-name {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 14px;
+        }
+
+        /* ═══ FAQ SECTION ═══ */
+        .faq-section {
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .faq-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text);
+        }
+
+        .faq-icon {
+            background: var(--ml-blue);
+            color: var(--white);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .faq-item {
+            margin-bottom: 12px;
+        }
+
+        .faq-question {
+            background: var(--white);
+            border: 1px solid #e0e0e0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .faq-plus {
+            font-size: 20px;
+            color: var(--ml-blue);
+        }
+
+        .faq-answer {
+            display: none;
+            background: #f9f9f9;
+            padding: 12px 16px;
+            margin-top: 4px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-muted);
+        }
+
+        .faq-answer.show {
+            display: block;
+        }
+
+        /* ═══ REVIEWS SECTION ═══ */
+        .reviews-section {
+            padding: 16px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .reviews-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .reviews-highlight {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .review-item {
+            background: var(--white);
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .review-stars {
+            color: #ffc107;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .review-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            color: var(--text);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .review-likes {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .trust-box {
+            background: #e3f2fd;
+            border: 2px solid var(--ml-blue);
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .trust-box-title {
+            font-weight: 700;
+            color: var(--ml-blue);
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .trust-box-subtitle {
+            color: var(--ml-blue);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--ml-blue);
+        }
+
+        .trust-badge-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .trust-badge-icon {
+            font-size: 20px;
+        }
+
+        /* ═══ FOOTER ═══ */
+        .footer {
+            padding: 24px 16px 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 32px;
+        }
+
+        .footer-links {
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        /* ═══ RESPONSIVE ═══ */
+        @media (max-width: 480px) {
+            .current-price {
+                font-size: 28px;
+            }
+
+            .product-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-left">
+            <button class="btn-back" onclick="window.history.back()">← Voltar</button>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0wAMGtnreCokN3iRuKvGj6Un1sgcFE-NIHQ&s"
+                alt="Mercado Livre" class="logo-header">
+        </div>
+        <button class="btn-cart">🛒</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        <!-- PRODUCT IMAGE -->
+        <div class="image-section">
+            <span class="badge" id="badge">🏆 Mais Vendido</span>
+            <img id="thumb1" src="https://via.placeholder.com/400x400?text=Geladeira+Brastemp" alt="Produto"
+                class="product-image">
+            <div class="thumbnails">
+                <!--<img id="thumb1" src="https://via.placeholder.com/60x60" class="thumbnail active"
+                    onclick="changeImage(this.src)">-->
+                <img id="thumb2" src="https://via.placeholder.com/60x60" class="thumbnail"
+                    onclick="changeImage(this.src)"> 
+                <img id="thumb3" src="https://via.placeholder.com/60x60" class="thumbnail"
+                    onclick="changeImage(this.src)">
+                <img id="thumb4" src="https://via.placeholder.com/60x60" class="thumbnail"
+                    onclick="changeImage(this.src)">
+            </div>
+        </div>
+
+        <!-- PRODUCT INFO -->
+        <div class="product-info">
+            <div class="sellers-count">
+                <span class="sellers-dot"></span>
+                <span id="sellers-text">166 pessoas vendo este produto agora</span>
+            </div>
+
+            <div class="product-status">
+                <span>Novo</span>
+                <span>|</span>
+                <span>+500 vendidos</span>
+                <span>|</span>
+                <span><span class="star">★</span> 4.8 (675)</span>
+            </div>
+
+            <h1 id="product-title" class="product-title">Box Futebol Premium c/ 1 Álbum Capa Dura + 40 Envelopes de Figurinhas</h1>
+        </div>
+
+        <!-- PRICE SECTION -->
+        <div class="price-section">
+            <div class="flash-offer">
+                <span>🔥 OFERTA RELÂMPAGO</span>
+                <div class="countdown">
+                    <div class="countdown-item">01</div>
+                    <div class="countdown-item">:</div>
+                    <div class="countdown-item">01</div>
+                    <div class="countdown-item">:</div>
+                    <div class="countdown-item">59</div>
+                </div>
+            </div>
+            <div style="margin-bottom: 12px;">
+                <div id="original-price" class="original-price">R$ 3.999,99</div>
+                <div>
+                    <span id="current-price" class="current-price">R$ 167,82</span>
+                    <span id="discount-badge" class="discount-badge">95% OFF</span>
+                </div>
+            </div>
+            <div id="savings" class="savings">
+                ✓ Você economiza R$ 3.832
+            </div>
+        </div>
+
+        <!-- PAYMENT INFO -->
+        <div class="info-section">
+            <button class="pix-btn">💚 PAGAR COM PIX</button>
+
+            <div class="info-item">
+                <span class="info-icon">🚚</span>
+                <div>
+                    <div class="info-label">Chegará grátis <strong>hoje</strong></div>
+                    <div class="info-detail">Comprando dentro das próximas 1 h 25 min</div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">📦</span>
+                <div>
+                    <div class="info-label">Restam 15 unidades</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STOCK BAR -->
+        <div class="stock-section">
+            <div id="stock-label" class="stock-label">Restam 15 unidades</div>
+            <div class="stock-bar">
+                <div id="stock-fill" class="stock-fill"></div>
+            </div>
+        </div>
+
+        <!-- WARRANTY & CART BUTTONS -->
+        <div class="stock-section">
+            <button class="warranty-btn" id="warranty-btn">GARANTIR COM 95% OFF</button>
+            <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px; text-align: left;">
+                ✓ Pagamento seguro via PIX · 30 dias de garantia
+            </div>
+            <button class="add-to-cart-btn">Adicionar ao carrinho</button>
+        </div>
+
+        <!-- SELLER INFO -->
+        <div class="seller-section">
+            <div class="seller-badge">✓</div>
+            <div class="seller-info">
+                <div class="seller-label">Loja oficial</div>
+                <div class="seller-name">Vendido por <strong>Mercado Livre Oficial</strong></div>
+            </div>
+        </div>
+
+        <!-- SELLER BENEFITS -->
+        <div class="info-section">
+            <div style="display: flex; justify-content: space-around; text-align: center; font-size: 12px; gap: 12px;">
+                <div>
+                    <div style="font-size: 20px; margin-bottom: 4px;">🔄</div>
+                    <div style="font-weight: 600;">Devolução grátis 30 dias</div>
+                </div>
+                <div>
+                    <div style="font-size: 20px; margin-bottom: 4px;">✓</div>
+                    <div style="font-weight: 600;">Compra Garantida</div>
+                </div>
+                <div>
+                    <div style="font-size: 20px; margin-bottom: 4px;">🏆</div>
+                    <div style="font-weight: 600;">12 meses de garantia</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ SECTION -->
+        <div class="faq-section">
+            <div class="faq-title">
+                <span class="faq-icon">?</span>
+                <span>Perguntas frequentes</span>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    O desconto é real? Como é possível?
+                    <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">Sim! Essa é uma ação promocional exclusiva por tempo limitado. Os descontos são
+                    reais e válidos apenas enquanto duraem os estoques. Mais de 4.800 pessoas já aproveitaram.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Como faço para pagar?
+                    <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">O pagamento é feito via PIX de forma rápida e segura. Após clicar em Comprar,
+                    você receberá um código PIX para copiar e colar no app do seu banco. É fácil e instantâneo!</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    Quanto tempo demora para chegar?
+                    <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">O prazo de entrega varia de 3 a 21 dias úteis, dependendo da opção de frete
+                    escolhida. Frete grátis (até 21 dias) ou Envio Full (12 a 24 horas).</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    E se eu não gostar? Posso devolver?
+                    <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">Claro! Você tem 30 dias para devolver o produto gratuitamente, sem nenhuma
+                    pergunta. Sua compra é 100% garantida.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    O pagamento é seguro?
+                    <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">Sim, totalmente! O pagamento via PIX é processado com criptografia SSL de ponta
+                    a ponta. Seus dados estão protegidos e você paga diretamente pelo app do seu banco.</div>
+            </div>
+        </div>
+
+        <!-- REVIEWS SECTION -->
+        <div class="reviews-section">
+            <div class="reviews-title">Opiniões do produto</div>
+            <div class="reviews-highlight">Opiniões em destaque</div>
+
+            <div class="review-item">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-date">21 set. 2023</div>
+                <div class="review-text">Produto muito espaçoso, bem dividido e simples de programar. Comprei por já
+                    estar usando outra do mesmo tamanho. Recomendo.</div>
+                <div class="review-likes">👍 69</div>
+            </div>
+
+            <div class="review-item">
+                <div class="review-stars">★★★★★</div>
+                <div class="review-date">23 jan. 2023</div>
+                <div class="review-text">Maravilhosa, ela é perfeita. Linda, espaçosa, muito grande. Simplesmente
+                    perfeita!. Chegou antes da data prevista.</div>
+                <div class="review-likes">👍 27</div>
+            </div>
+
+            <div class="trust-box">
+                <div class="trust-box-title">Mais de 4.847 pessoas já compraram</div>
+                <div class="trust-box-subtitle">Famílias de todo o Brasil estão aproveitando descontos de até 95%.
+                    Entrega rápida e segura para todo o país.</div>
+                <div class="trust-badges">
+                    <div class="trust-badge-item">
+                        <span class="trust-badge-icon">✓</span>
+                        <span>Entrega nacional</span>
+                    </div>
+                    <div class="trust-badge-item">
+                        <span class="trust-badge-icon">✓</span>
+                        <span>Suporte em português</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <div class="footer-links">
+                <a href="#">Termos e condições</a>
+                <span>·</span>
+                <a href="#">Privacidade</a>
+                <span>·</span>
+                <a href="#">Acessibilidade</a>
+                <span>·</span>
+                <a href="#">Blog</a>
+                <span>·</span>
+                <a href="#">Afiliados</a>
+            </div>
+            <div>© 1999-2026 Loja Online LTDA.</div>
+        </div>
+    </div>
+
+    <script>
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const isShowing = answer.classList.contains('show');
+
+            // Fechar todos os outros FAQs
+            document.querySelectorAll('.faq-answer').forEach(a => {
+                a.classList.remove('show');
+            });
+            document.querySelectorAll('.faq-plus').forEach(plus => {
+                plus.textContent = '+';
+            });
+
+            // Toggle o FAQ clicado
+            if (!isShowing) {
+                answer.classList.add('show');
+                element.querySelector('.faq-plus').textContent = '−';
+            }
+        }
+
+        // Preencher dados do produto a partir dos parâmetros da URL
+        function parseBRL(str) {
+            if (!str) return NaN;
+            // Remove tudo exceto dígitos, ponto e vírgula
+            var s = String(str).replace(/[^\d,\.\-]/g, '');
+            s = s.replace(/\./g, ''); // remove separador de milhares
+            s = s.replace(',', '.');
+            return parseFloat(s);
+        }
+
+        function populateFromParams() {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        
+        // Helper function to strip '../' if present, because this file is at the root
+        function fixPath(p) {
+            return p && p.startsWith('../') ? p.substring(3) : p;
+        }
+        
+        // --- LÓGICA DA IMAGEM PRINCIPAL E THUMBS ---
+        const imgEl = document.getElementById('product-img');
+        const mainImage = fixPath(params.get('image'));
+        
+        if (mainImage) {
+            if (imgEl) imgEl.src = mainImage;
+            const thumb1El = document.getElementById('thumb1');
+            if (thumb1El) thumb1El.src = mainImage;
+        }
+
+        const t1 = fixPath(params.get('img'));
+        const t2 = fixPath(params.get('thumb2'));
+        const t3 = fixPath(params.get('thumb3'));
+        const t4 = fixPath(params.get('thumb4'));
+
+        if (t1) document.getElementById('thumb1').src = t1;
+        if (t2) document.getElementById('thumb2').src = t2;
+        if (t3) document.getElementById('thumb3').src = t3;
+        if (t4) document.getElementById('thumb4').src = t4;
+
+        // --- LÓGICA DO TÍTULO DO PRODUTO (Parâmetro "product") ---
+        const titleEl = document.getElementById('product-title');
+        // Captura o parâmetro "product" da URL
+        const productName = params.get('product'); 
+        
+        if (productName) {
+            // Se existir o parâmetro, troca o texto do H1
+            titleEl.textContent = productName;
+        }
+
+        // --- LÓGICA DOS PREÇOS ---
+        const origPriceEl = document.getElementById('original-price');
+        if (params.get('orig')) origPriceEl.textContent = params.get('orig');
+        else if (params.get('p_old')) origPriceEl.textContent = 'R$ ' + params.get('p_old');
+
+        const currentPriceEl = document.getElementById('current-price');
+        if (params.get('price')) currentPriceEl.textContent = params.get('price');
+        else if (params.get('p_new')) currentPriceEl.textContent = 'R$ ' + params.get('p_new');
+
+        const pInstall = document.getElementById('price-install');
+        if (params.get('p_install')) pInstall.textContent = params.get('p_install');
+
+        const pMth = document.getElementById('price-month');
+        if (params.get('p_month')) pMth.textContent = 'R$ ' + params.get('p_month');
+
+        const savingsEl = document.getElementById('savings');
+        if (origPriceEl && currentPriceEl && savingsEl) {
+            var origValue = parseBRL(origPriceEl.textContent);
+            var currentValue = parseBRL(currentPriceEl.textContent);
+            if (!isNaN(origValue) && !isNaN(currentValue)) {
+                var saveValue = origValue - currentValue;
+                if (saveValue >= 0) {
+                    savingsEl.textContent = '✓ Você economiza R$ ' + saveValue.toFixed(2).replace('.', ',');
+                }
+            }
+        }
+
+    } catch(e) {
+        console.error("Erro ao carregar parâmetros:", e);
+    }
+}
+
+        // Função para trocar a imagem principal ao clicar na miniatura
+        function changeImage(src) { 
+            document.getElementById('thumb1').src = src;
+
+            // Atualiza a classe 'active' visualmente
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+                if (thumb.src === src) thumb.classList.add('active');
+            });
+        }
+
+        // Preencher ao carregar
+        populateFromParams();
+
+        function redirectToCheckout() {
+            var params = new URLSearchParams(window.location.search);
+            params.set('discount', '95');
+            window.location.href = 'recompensas/checkout.html?' + params.toString();
+        }
+
+        // Botão "GARANTIR COM 95% OFF" → checkout com dados do produto
+        var warrantyBtn = document.getElementById('warranty-btn');
+        if (warrantyBtn) warrantyBtn.addEventListener('click', redirectToCheckout);
+
+        var pixBtn = document.querySelector('.pix-btn');
+        if (pixBtn) pixBtn.addEventListener('click', redirectToCheckout);
+
+        var addToCartBtn = document.querySelector('.add-to-cart-btn');
+        if (addToCartBtn) addToCartBtn.addEventListener('click', redirectToCheckout);
+
+        // Simular contagem regressiva
+        function updateCountdown() {
+            const items = document.querySelectorAll('.countdown-item');
+            let time = parseInt(items[0].textContent) * 3600 + parseInt(items[2].textContent) * 60 + parseInt(items[4].textContent);
+
+            setInterval(() => {
+                time--;
+                if (time < 0) time = 3600; // Reiniciar
+
+                const h = Math.floor(time / 3600);
+                const m = Math.floor((time % 3600) / 60);
+                const s = time % 60;
+
+                items[0].textContent = String(h).padStart(2, '0');
+                items[2].textContent = String(m).padStart(2, '0');
+                items[4].textContent = String(s).padStart(2, '0');
+            }, 1000);
+        }
+
+        updateCountdown();
+    </script>
+</body>
+
+</html>
